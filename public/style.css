@@ -82,3 +82,15 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 @keyframes figure-breath{50%{transform:translateY(-3px) scale(1.012)}}
 @media(min-height:780px){.landing-title{margin-bottom:40px}.landing-buttons{gap:15px}.contract,.contract.training{min-height:80px}}
 @media(max-height:650px){.landing-title{margin-bottom:15px}.landing{padding-bottom:15px}.contract,.contract.training{min-height:56px;padding-block:9px}.scene-art{height:68%}}
+
+/* High contrast color grade: luminous accents, deep violet shadows */
+.landing{background:#080610}.scene-art{filter:saturate(1.35) contrast(1.12);height:78%}
+.eclipse{filter:drop-shadow(0 0 15px #e64b5266) drop-shadow(0 0 40px #ac284c55);animation:eclipse-light 8s ease-in-out infinite}
+.landing-title h1>span{background:linear-gradient(180deg,#fff 0%,#f2eaf5 45%,#aeb4ce 100%);background-clip:text}
+.landing-title strong{background:linear-gradient(180deg,#ffb9a2 0%,#ff665f 35%,#d8274e 85%);background-clip:text;filter:drop-shadow(0 0 8px #f23e5366) drop-shadow(0 3px 4px #000)}
+.chapter-mark,.landing-title small{color:#e1c4ad}
+.contract{background:linear-gradient(115deg,#54182e,#281324 52%,#181322);border-color:#a34b5b;box-shadow:inset 0 1px #ffb6a333,0 5px 20px #0008}
+.contract.training{background:linear-gradient(115deg,#302743,#181b30);border-color:#676384}
+.contract span small{color:#e3a8a2}.contract em{color:#ff8c83}.contract.training em{color:#c6c7f1}
+.fx-mist{background:radial-gradient(ellipse,#7862bd40,transparent 65%)}.fx-ember{background:#ffbc83;box-shadow:0 0 7px 2px #ff5a5299}
+@keyframes eclipse-light{50%{filter:drop-shadow(0 0 20px #e64b5288) drop-shadow(0 0 48px #ac284c66)}}
