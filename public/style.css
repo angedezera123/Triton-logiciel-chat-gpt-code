@@ -258,3 +258,11 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 .landing .landing-buttons .contract span{font-family:Georgia,serif;letter-spacing:.08em}
 
 .landing .lunar-red{animation:none!important;filter:drop-shadow(0 0 12px #9d214455)!important}.moon-cloud-new{animation:moon-cloud-new 12s ease-in-out infinite alternate}@keyframes moon-cloud-new{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+
+.landing .sky-star{animation:sky-twinkle 4s ease-in-out infinite;filter:drop-shadow(0 0 2px #ffe4c5)}
+@keyframes sky-twinkle{0%,100%{opacity:.22}50%{opacity:1}}
+.landing .sky-aura{transform-box:fill-box;transform-origin:center;animation:sky-aura-breathe 12s ease-in-out infinite}
+@keyframes sky-aura-breathe{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.13)}}
+.landing .sky-meteor{animation:sky-meteor-flight 11s linear infinite;opacity:0}
+.landing .sky-meteor.second{animation-delay:-6s;animation-duration:17s}
+@keyframes sky-meteor-flight{0%,65%{opacity:0;transform:translate(20px,-35px)}68%{opacity:1}78%{opacity:0;transform:translate(300px,125px)}100%{opacity:0;transform:translate(300px,125px)}}
