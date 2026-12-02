@@ -277,61 +277,244 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 @keyframes sky-ribbon{from{transform:translate(-20px,-8px)}to{transform:translate(24px,13px)}}
 @keyframes sky-comet{0%,70%{opacity:0;transform:translate(30px,20px)}73%{opacity:1}82%{opacity:0;transform:translate(440px,165px)}100%{opacity:0;transform:translate(440px,165px)}}
 
-/* Black night, natural stars and quieter character animation */
-html{background:#000}
-#home .landing{background:#000!important}
-#home .landing .new-scene{filter:none!important}
-#home .landing .sky-aura,#home .landing .sky-ribbon,#home .landing .new-moon,#home .landing .fx-stars,#home .landing .fx-ember,#home .landing .landing-orb,#home .landing .sky-comet,#home .landing .sky-meteor{display:none!important}
-#home .landing .sky-star{animation:none;opacity:.63;filter:none}
-#home .landing .sky-star:nth-of-type(3n){opacity:.36}
-#home .landing .sky-star:nth-of-type(7n){opacity:.85}
-#home .landing .sky-star:nth-of-type(11n){animation:quiet-twinkle 17s -6s ease-in-out infinite}
-#home .landing .sky-star:nth-of-type(13n){animation:quiet-twinkle 23s -13s ease-in-out infinite}
-#home .landing .new-hero{animation:none}
-#home .landing .hero-cape{animation:quiet-cape 24s ease-in-out infinite}
-#home .landing .new-eyes{animation:quiet-eyes 29s ease-in-out infinite}
-@keyframes quiet-twinkle{0%,55%,100%{opacity:.55}68%{opacity:.9}81%{opacity:.3}}
-@keyframes quiet-cape{0%,72%,100%{transform:none}81%{transform:skewX(-1.6deg) scaleX(1.012)}90%{transform:none}}
-@keyframes quiet-eyes{0%,75%,100%{transform:none;opacity:1}78%{transform:translateX(-1px);opacity:1}80%{opacity:.1}82%,92%{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#home .landing .sky-star,#home .landing .hero-cape,#home .landing .new-eyes{animation:none!important}}
+/* Home scene and menu */
+html { background: #000; }
 
-/* Large centered moon behind the raised title */
-#home .landing{min-height:max(100dvh,580px)}
-#home .landing .landing-title{position:absolute;top:clamp(54px,12dvh,112px);left:0;right:0;width:100%;margin:0;padding:0 12px;isolation:isolate;z-index:3}
-#home .landing .landing-title h1{position:relative;z-index:1;gap:3px}
-#home .landing .landing-title .centered-moon{position:absolute;z-index:0;top:50%;left:50%;width:min(68%,310px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 29% 34%,#777c851b 0 11%,transparent 12%),radial-gradient(ellipse at 65% 64%,#62687324 0 15%,transparent 16%),radial-gradient(circle at 34% 26%,#e0e0d8 0%,#b4b8bd 48%,#80868f 84%,#6a707b 100%);box-shadow:0 0 16px 3px #dce5f12c,0 0 45px 7px #cbd9ed15;pointer-events:none}
-#home .landing .landing-title h1 span,#home .landing .landing-title h1 small,#home .landing .landing-title h1 strong{text-shadow:0 2px 3px #14141b,0 0 6px #0009!important}
-#home .landing .landing-title h1 small{color:#f2e5d0!important}
-#home .landing .landing-title h1 strong{color:#e54a50!important;-webkit-text-fill-color:#e54a50!important}
-@media(max-height:650px){#home .landing .landing-title{top:48px}#home .landing .landing-title .centered-moon{width:min(60%,240px)}}
+#home .landing {
+  --pale-gold: #e4c69a;
+  --ivory: #f7f1e7;
+  --scarlet: #f27671;
+  min-height: max(100dvh, 580px);
+  background: #000 !important;
+}
 
-/* Gentle silver moonlight; smoke origins remain fixed on chimney tops. */
-#home .landing .moon-landscape{filter:none;animation:none}
-#home .landing .chimney-plume{animation:chimney-puff 7.5s linear infinite;opacity:0;transform-origin:0 0}
-#home .landing .plume-1{animation-delay:-1.6s;animation-duration:8.5s}
-#home .landing .plume-2{animation-delay:-3.7s;animation-duration:9.2s}
-#home .landing .plume-3{animation-delay:-5.2s;animation-duration:8s}
-#home .landing .plume-4{animation-delay:-2.8s;animation-duration:9.8s}
-@keyframes chimney-puff{0%{transform:translate(0,0) scale(.48);opacity:0}12%{opacity:.42}35%{opacity:.32}100%{transform:translate(9px,-32px) scale(1.65);opacity:0}}
-@media(prefers-reduced-motion:reduce){#home .landing .chimney-plume{animation:none!important;opacity:.22}}
-#app.reduce-motion .chimney-plume{animation:none!important;opacity:.22}
+#home .landing .new-scene { filter: none !important; }
 
-/* Sparse, softly drifting chimney smoke: only one or two chimneys visible at once. */
-#home .landing .chimney-source .chimney-plume{animation:chimney-occasional 54s linear infinite;opacity:0}
-#home .landing .chimney-source:nth-child(1) .chimney-plume{animation-delay:0s}
-#home .landing .chimney-source:nth-child(2) .chimney-plume{animation-delay:-30s}
-#home .landing .chimney-source:nth-child(3) .chimney-plume{animation-delay:-12s}
-#home .landing .chimney-source:nth-child(4) .chimney-plume{animation-delay:-42s}
-#home .landing .chimney-source:nth-child(5) .chimney-plume{animation-delay:-24s}
-#home .landing .chimney-source:nth-child(6) .chimney-plume{animation-delay:-48s}
-#home .landing .chimney-source:nth-child(7) .chimney-plume{animation-delay:-6s}
-#home .landing .chimney-source:nth-child(8) .chimney-plume{animation-delay:-36s}
-#home .landing .chimney-source:nth-child(9) .chimney-plume{animation-delay:-18s}
-@keyframes chimney-occasional{0%{transform:translate(0,0) scale(.5);opacity:0}2%{opacity:.30}5%{opacity:.23}11%{transform:translate(7px,-29px) scale(1.45);opacity:0}11.01%,100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){#home .landing .chimney-source .chimney-plume{animation:none!important;opacity:0}}
-#app.reduce-motion #home .landing .chimney-source .chimney-plume{animation:none!important;opacity:0}
+#home .landing :is(.sky-aura, .sky-ribbon, .new-moon, .fx-stars, .fx-ember, .landing-orb, .sky-comet, .sky-meteor) {
+  display: none !important;
+}
 
-/* Quiet night village: dark windows, subtle amber light, warm house borders. */
-#home .landing .new-village .new-window{animation:none!important;filter:none!important;opacity:1}
-#home .landing .new-village .window-lit{filter:drop-shadow(0 0 2.5px #ffb85b55);opacity:.88}
-#home .landing .new-village .window-dark{filter:none;opacity:1;stroke:#4b3329;stroke-width:.7}
+#home .landing .sky-star {
+  --star-light: .64;
+  fill: #efe7db;
+  opacity: var(--star-light);
+  filter: none;
+  animation: none;
+}
+
+#home .landing .sky-star:nth-of-type(3n) { --star-light: .34; }
+#home .landing .sky-star:nth-of-type(7n) { --star-light: .83; }
+#home .landing .sky-star:nth-of-type(11n) { animation: home-starlight 23s -7s ease-in-out infinite; }
+#home .landing .sky-star:nth-of-type(13n) { animation: home-starlight 31s -16s ease-in-out infinite; }
+
+#home .landing .new-hero { animation: none; }
+#home .landing .hero-cape { animation: home-cape 31s -4s ease-in-out infinite; }
+
+#home .landing .new-eyes {
+  transform-origin: center;
+  animation: home-blink 37s -9s ease-in-out infinite;
+}
+
+#home .landing .chimney-source .chimney-plume {
+  opacity: 0;
+  transform-origin: 0 0;
+  animation: home-smoke 72s linear infinite;
+}
+
+#home .landing .chimney-source:nth-child(2) .chimney-plume { animation-delay: -40s; }
+#home .landing .chimney-source:nth-child(3) .chimney-plume { animation-delay: -16s; }
+#home .landing .chimney-source:nth-child(4) .chimney-plume { animation-delay: -56s; }
+#home .landing .chimney-source:nth-child(5) .chimney-plume { animation-delay: -32s; }
+#home .landing .chimney-source:nth-child(6) .chimney-plume { animation-delay: -64s; }
+#home .landing .chimney-source:nth-child(7) .chimney-plume { animation-delay: -8s; }
+#home .landing .chimney-source:nth-child(8) .chimney-plume { animation-delay: -48s; }
+#home .landing .chimney-source:nth-child(9) .chimney-plume { animation-delay: -24s; }
+
+#home .landing .new-village .new-window {
+  animation: none !important;
+  filter: none !important;
+  opacity: 1;
+}
+
+#home .landing .new-village .window-lit {
+  filter: drop-shadow(0 0 2px #e4a95c44);
+  opacity: .84;
+}
+
+#home .landing .new-village .window-dark {
+  stroke: #564037;
+  stroke-width: .7;
+}
+
+#home .landing .landing-title {
+  position: absolute;
+  top: clamp(54px, 12dvh, 112px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0 12px;
+  isolation: isolate;
+  z-index: 3;
+}
+
+#home .landing .landing-title h1 {
+  position: relative;
+  z-index: 1;
+  gap: 3px;
+  animation: home-title-in 620ms ease-out both !important;
+}
+
+#home .landing .landing-title h1 > :is(span, small, strong) {
+  text-shadow: 0 2px 3px #10090d, 0 0 8px #150911aa !important;
+}
+
+#home .landing .landing-title h1 span {
+  color: var(--ivory) !important;
+  -webkit-text-fill-color: var(--ivory) !important;
+}
+
+#home .landing .landing-title h1 small { color: #ead9c5 !important; }
+
+#home .landing .landing-title h1 strong {
+  color: var(--scarlet) !important;
+  -webkit-text-fill-color: var(--scarlet) !important;
+}
+
+#home .landing .landing-buttons { animation: none; }
+
+#home .landing .landing-buttons .contract {
+  --metal: #b78958;
+  --icon: #f3cf95;
+  --surface: linear-gradient(112deg, #5b2130, #35131f 66%, #211018);
+  border: 1px solid var(--metal) !important;
+  border-radius: 6px;
+  background: var(--surface) !important;
+  box-shadow: inset 0 1px #f4cb9c20, 0 6px 16px #0009 !important;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+#home .landing .landing-buttons .contract.training {
+  --metal: #776d67;
+  --icon: #e0c4a4;
+  --surface: linear-gradient(112deg, #29262d, #1d1921 66%, #161319);
+}
+
+#home .landing .landing-buttons .contract::after,
+#home .landing .landing-buttons .contract em,
+#home .landing .landing-bottom button {
+  animation: none;
+}
+
+#home .landing .landing-buttons .contract::after {
+  transform: none;
+  background: linear-gradient(110deg, #fff4d419, transparent 56%);
+  opacity: .2;
+  transition: opacity 180ms ease;
+}
+
+#home .landing .landing-buttons .contract span { color: var(--ivory); }
+#home .landing .landing-buttons .contract span small { color: var(--pale-gold); }
+
+#home .landing .landing-buttons .contract em {
+  color: var(--icon);
+  background: #09070b60;
+  border-color: var(--metal);
+  transition: transform 180ms ease;
+}
+
+#home .landing .landing-buttons .contract em svg {
+  filter: drop-shadow(0 1px 3px #060305aa);
+}
+
+#home .landing .landing-bottom button {
+  color: #eee2d0;
+  background: #1b151b !important;
+  border: 1px solid #6d5947 !important;
+  border-radius: 6px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+#home .landing .hamburger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--pale-gold);
+  background: #170f17d9;
+  border: 1px solid #665142;
+  border-radius: 6px;
+}
+
+#home .landing button:focus-visible {
+  outline: 2px solid #f4d8ab;
+  outline-offset: 3px;
+}
+
+#home .landing button:active { transform: translateY(1px); }
+
+@media (hover: hover) and (pointer: fine) {
+  #home .landing .landing-buttons .contract:hover,
+  #home .landing .landing-bottom button:hover {
+    border-color: #e2bc84 !important;
+  }
+
+  #home .landing .landing-buttons .contract:hover em { transform: translateX(3px); }
+  #home .landing .landing-buttons .contract:hover::after { opacity: .75; }
+}
+
+@media (max-height: 650px) {
+  #home .landing .landing-title { top: 48px; }
+}
+
+@keyframes home-starlight {
+  0%, 74%, 100% { opacity: var(--star-light); }
+  82% { opacity: calc(var(--star-light) * .68); }
+  91% { opacity: calc(var(--star-light) + .13); }
+}
+
+@keyframes home-cape {
+  0%, 72%, 95%, 100% { transform: none; }
+  83% { transform: skewX(-1.3deg) scaleX(1.012); }
+}
+
+@keyframes home-blink {
+  0%, 81%, 82%, 100% { transform: none; }
+  81.5% { transform: scaleY(.18); }
+}
+
+@keyframes home-smoke {
+  0% { transform: translate(0, 0) scale(.58); opacity: 0; }
+  2% { opacity: .27; }
+  5% { opacity: .18; }
+  8%, 100% { transform: translate(7px, -28px) scale(1.4); opacity: 0; }
+}
+
+@keyframes home-title-in {
+  from { transform: translateY(5px); opacity: .82; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home .landing *,
+  #home .landing *::before,
+  #home .landing *::after,
+  #home .landing .landing-title h1 {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #home .landing button:active,
+  #home .landing .landing-buttons .contract:hover em { transform: none; }
+}
+
+#app.reduce-motion #home .landing *,
+#app.reduce-motion #home .landing *::before,
+#app.reduce-motion #home .landing *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+#app.reduce-motion #home .landing button:active,
+#app.reduce-motion #home .landing .landing-buttons .contract:hover em { transform: none; }
