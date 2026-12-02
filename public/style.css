@@ -64,3 +64,21 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 .ember-15{--left:62%;--duration:9s;--delay:-6s}
 .ember-16{--left:99%;--duration:10s;--delay:-9s}
 .ember-17{--left:36%;--duration:11s;--delay:-12s}
+.landing{padding:42px 7% 26px;gap:0;justify-content:flex-end;min-height:100dvh;background:#080a11}
+.scene-art{position:absolute;inset:0 0 auto;width:100%;height:76%;z-index:-1;mask-image:linear-gradient(#000 0 70%,transparent 100%)}
+.assassin-figure{transform-origin:240px 500px;animation:figure-breath 6s ease-in-out infinite}
+.landing-spikes{display:none}.landing-title{margin:0 0 30px;padding:0;position:relative;text-align:center}
+.chapter-mark{font-size:9px;letter-spacing:.25em;color:#c0a184;margin-bottom:12px}
+.landing-title h1{gap:2px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,9vw,57px);font-weight:700;letter-spacing:.045em}
+.landing-title h1>span{background:linear-gradient(#fff4dc,#b8a99a);background-clip:text}
+.landing-title small{font-size:.32em;letter-spacing:.65em;color:#c4aa8d;margin:7px 0}
+.landing-title strong{font-size:.85em;background:linear-gradient(#ffd3bd,#d77a69 45%,#913d45);background-clip:text;filter:drop-shadow(0 3px 4px #000);animation:none}
+.landing-buttons{gap:10px}.contract,.contract.training{clip-path:none;border:1px solid #73534b;border-radius:3px;min-height:70px;padding:13px 20px;background:linear-gradient(110deg,#3b2027,#181922);text-align:left;font-size:16px;letter-spacing:.13em}
+.contract.training{border-color:#454959;background:linear-gradient(110deg,#252b38,#131720)}
+.contract:before,.contract.training:before{inset:4px;border:1px solid #bca08a22;clip-path:none;background:none}
+.contract span{display:grid;gap:5px}.contract span small{font-size:9px;color:#c2a28f;letter-spacing:.17em;font-weight:500}.contract em{font-size:28px;color:#c8a58d}.contract.training em{color:#b4bdcb}
+.landing-bottom{gap:10px;margin-top:3px}.landing-bottom button{border-radius:3px;min-height:45px;font-size:11px;background:#141720;border-color:#393c48;color:#b9b8c2}
+.fx-mist{bottom:38%;opacity:.6}.fx-ember{width:2px;height:2px}.hamburger{color:#c6ae98}
+@keyframes figure-breath{50%{transform:translateY(-3px) scale(1.012)}}
+@media(min-height:780px){.landing-title{margin-bottom:40px}.landing-buttons{gap:15px}.contract,.contract.training{min-height:80px}}
+@media(max-height:650px){.landing-title{margin-bottom:15px}.landing{padding-bottom:15px}.contract,.contract.training{min-height:56px;padding-block:9px}.scene-art{height:68%}}
