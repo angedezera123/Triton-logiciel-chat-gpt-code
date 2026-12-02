@@ -161,3 +161,16 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 @keyframes icon-float{50%{transform:translateY(-3px);filter:brightness(1.25)}}
 @media(max-height:650px){.landing-buttons{gap:8px}.landing-buttons .contract{min-height:60px;padding:8px 16px}.landing-buttons .contract em{width:38px;height:38px}.landing-bottom button{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.landing *, .landing *:before,.landing *:after{animation:none!important}}
+
+/* Saturated jewel-tone home, not gray */
+#home .landing{background:radial-gradient(ellipse at 20% 20%,#3213a0,transparent 55%),radial-gradient(ellipse at 85% 50%,#a20b66,transparent 65%),#10052d}
+#home .scene-art{opacity:.82;mix-blend-mode:screen;filter:saturate(1.7) contrast(1.1)}
+#home .fx-layer{background:radial-gradient(ellipse at 10% 35%,#562aff55,transparent 55%),radial-gradient(ellipse at 90% 60%,#ff006b44,transparent 55%);animation:aurora-home 8s ease-in-out infinite alternate}
+#home .landing-buttons .contract{--edge:#ffb13b;--shine:#fff1b0;background:linear-gradient(115deg,#ff315d 0%,#d50055 40%,#8500a7 100%);box-shadow:inset 0 2px #ffd0a988,0 0 24px #ff176b88,0 9px 22px #19002c}
+#home .landing-buttons .contract.training{--edge:#48ffff;--shine:#d1ffff;background:linear-gradient(115deg,#00a9e8,#1648ef 55%,#6520d7);box-shadow:inset 0 2px #c5ffff88,0 0 24px #1a9dff88,0 9px 22px #08052c}
+#home .landing-bottom button:first-child{background:linear-gradient(125deg,#a924f5,#6214b8);border-color:#e4a0ff;box-shadow:0 0 14px #b029ff88}
+#home .landing-bottom button:last-child{background:linear-gradient(125deg,#008f9d,#0752ad);border-color:#66faff;box-shadow:0 0 14px #00d9ff77}
+#home .landing-title strong{background:linear-gradient(#fff0a8,#ff7854 35%,#ff126a 75%);background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #ff286e99)}
+#home .landing-buttons .contract:after{background:linear-gradient(115deg,transparent 25%,#fff0 40%,#ffffff66 49%,#ffffff15 55%,transparent 65%);animation-duration:2.8s}
+#home .fx-mist{background:radial-gradient(ellipse,#c52cff66,transparent 65%)}
+@keyframes aurora-home{to{background-position:35px -20px,-35px 20px;filter:hue-rotate(25deg)}}
