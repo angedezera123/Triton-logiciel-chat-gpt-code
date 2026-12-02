@@ -518,3 +518,11 @@ html { background: #000; }
 
 #app.reduce-motion #home .landing button:active,
 #app.reduce-motion #home .landing .landing-buttons .contract:hover em { transform: none; }
+
+/* Letter-by-letter hangman, shared by training and multiplayer. */
+.hangman-word,#training-word{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0;letter-spacing:0!important;line-height:1.3}
+.hangman-group{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:100%}
+.hangman-letter{display:inline-flex;justify-content:center;align-items:center;width:clamp(16px,5vw,25px);min-height:32px;border-bottom:2px solid #d5a39b;color:#f3d9d8;font-size:clamp(14px,4.4vw,20px);font-weight:750;background:#b98c8010;border-radius:4px 4px 0 0}
+.hangman-hint{font-size:12px;text-align:center;opacity:.8;margin:9px 0 0}
+#training-keys .keyrow button.hit,#puzzle .keyrow button.hit{background:#315c41;color:#e5f4e5;opacity:1}
+#training-keys .keyrow button.miss,#puzzle .keyrow button.miss{background:#663136;color:#efc4c4;opacity:1}
