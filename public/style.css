@@ -174,3 +174,22 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 #home .landing-buttons .contract:after{background:linear-gradient(115deg,transparent 25%,#fff0 40%,#ffffff66 49%,#ffffff15 55%,transparent 65%);animation-duration:2.8s}
 #home .fx-mist{background:radial-gradient(ellipse,#c52cff66,transparent 65%)}
 @keyframes aurora-home{to{background-position:35px -20px,-35px 20px;filter:hue-rotate(25deg)}}
+
+.landing .scene-art{filter:saturate(1.45) contrast(1.08) brightness(1.2);height:88%}
+.landing .moon-hdr{transform-box:fill-box;transform-origin:center;animation:moon-live 9s ease-in-out infinite;filter:drop-shadow(0 0 12px #a8caff) drop-shadow(0 0 35px #697cff88)}
+.landing .village-lights{filter:drop-shadow(0 0 5px #ff9a30);animation:windows-live 2.8s ease-in-out infinite alternate}
+.landing .village-lights rect:nth-child(3n){animation:windows-live 1.7s ease-in-out infinite alternate}
+.landing .assassin-figure{transform-box:fill-box;transform-origin:center bottom;animation:assassin-live 4s ease-in-out infinite}
+.landing .assassin-eyes{filter:drop-shadow(0 0 5px #ff235c);animation:eyes-live 3s ease-in-out infinite}
+.landing .cloak-live{transform-box:fill-box;transform-origin:top center;animation:cloak-live 3.5s ease-in-out infinite;fill:#4a287c}
+.landing .fx-cloud{background:radial-gradient(ellipse,#ad71ff55,transparent 65%)}
+.landing .fx-mist{background:radial-gradient(ellipse,#b03dff55,transparent 65%)}
+.landing .contract{background:linear-gradient(120deg,#b61951,#711c64 55%,#311a70);--edge:#ff779b}
+.landing .contract.training{background:linear-gradient(120deg,#165cce,#3038a8 55%,#552493);--edge:#6edfff}
+.landing .landing-bottom button{background:linear-gradient(130deg,#5938a0,#252c78);border-color:#9c85f5}
+@keyframes moon-live{0%,100%{transform:translate(82px,-64px) scale(.72)}50%{transform:translate(88px,-57px) scale(.75);filter:drop-shadow(0 0 18px #d4e6ff) drop-shadow(0 0 45px #8c79ff)}}
+@keyframes windows-live{from{opacity:.55}to{opacity:1}}
+@keyframes assassin-live{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes eyes-live{50%{opacity:.35}65%{opacity:1}}
+@keyframes cloak-live{50%{transform:skewX(3deg) scaleX(1.04)}}
+@media(prefers-reduced-motion:reduce){.landing *, .landing *:before,.landing *:after{animation:none!important}}
