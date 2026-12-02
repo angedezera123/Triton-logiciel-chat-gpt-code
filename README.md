@@ -1,1 +1,0 @@
-# Triton-logiciel-chat-gpt-code
