@@ -304,3 +304,14 @@ html{background:#000}
 #home .landing .landing-title h1 small{color:#f2e5d0!important}
 #home .landing .landing-title h1 strong{color:#e54a50!important;-webkit-text-fill-color:#e54a50!important}
 @media(max-height:650px){#home .landing .landing-title{top:48px}#home .landing .landing-title .centered-moon{width:min(60%,240px)}}
+
+/* Gentle silver moonlight; smoke origins remain fixed on chimney tops. */
+#home .landing .moon-landscape{filter:none;animation:none}
+#home .landing .chimney-plume{animation:chimney-puff 7.5s linear infinite;opacity:0;transform-origin:0 0}
+#home .landing .plume-1{animation-delay:-1.6s;animation-duration:8.5s}
+#home .landing .plume-2{animation-delay:-3.7s;animation-duration:9.2s}
+#home .landing .plume-3{animation-delay:-5.2s;animation-duration:8s}
+#home .landing .plume-4{animation-delay:-2.8s;animation-duration:9.8s}
+@keyframes chimney-puff{0%{transform:translate(0,0) scale(.48);opacity:0}12%{opacity:.42}35%{opacity:.32}100%{transform:translate(9px,-32px) scale(1.65);opacity:0}}
+@media(prefers-reduced-motion:reduce){#home .landing .chimney-plume{animation:none!important;opacity:.22}}
+#app.reduce-motion .chimney-plume{animation:none!important;opacity:.22}
