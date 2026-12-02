@@ -10,9 +10,15 @@ const firebase = {
   authDomain: 'demo-assassins.firebaseapp.com',
   projectId: 'demo-assassins',
 };
-const keyOne = 'fake.token.one';
-const keyTwo = 'fake.token.two';
-const unverified = 'fake.token.pending';
+function tokenFixture(sub, authTime, projectId = firebase.projectId) {
+  const claims = { sub, auth_time: authTime, aud: projectId, iss: `https://securetoken.google.com/${projectId}` };
+  return `fixture.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.fixture`;
+}
+const keyOne = tokenFixture('player-one', 1002);
+const keyTwo = tokenFixture('player-two', 1001);
+const unverified = tokenFixture('awaiting-confirmation', 1001);
+const revoked = tokenFixture('player-one', 1000);
+const foreign = tokenFixture('player-one', 1002, 'other-project');
 const nativeFetch = global.fetch;
 
 async function start(t, enabled) {
@@ -40,10 +46,13 @@ async function start(t, enabled) {
 }
 
 function identityToolkit(t) {
+  const playerOne = { localId: 'player-one', email: 'one@example.test', emailVerified: true, validSince: '1001' };
   const accounts = new Map([
-    [keyOne, { localId: 'player-one', email: 'one@example.test', emailVerified: true }],
+    [keyOne, playerOne],
     [keyTwo, { localId: 'player-two', email: 'two@example.test', emailVerified: true }],
     [unverified, { localId: 'awaiting-confirmation', emailVerified: false }],
+    [revoked, playerOne],
+    [foreign, playerOne],
   ]);
   t.mock.method(global, 'fetch', async (url, options) => {
     assert.equal(url.origin, 'https://identitytoolkit.googleapis.com');
@@ -105,6 +114,8 @@ test('profiles require a valid session and a verified email', async (t) => {
   identityToolkit(t);
   assert.equal((await request('/api/auth/me')).status, 401);
   assert.equal((await request('/api/auth/me', getProfile('fake.token.unknown'))).status, 401);
+  assert.equal((await request('/api/auth/me', getProfile(revoked))).status, 401);
+  assert.equal((await request('/api/auth/me', getProfile(foreign))).status, 401);
   assert.equal((await request('/api/auth/me', getProfile(unverified))).status, 403);
   const changes = { name: 'Pseudo', avatar: 5 };
   assert.equal((await request('/api/auth/profile', updateProfile(unverified, changes))).status, 403);

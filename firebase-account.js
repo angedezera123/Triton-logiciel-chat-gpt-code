@@ -43,7 +43,7 @@ async function firebaseRequest(action, data) {
   }
   if (response.ok) return result;
   const code = result.error?.message;
-  if (['INVALID_ID_TOKEN', 'TOKEN_EXPIRED', 'USER_DISABLED', 'USER_NOT_FOUND', 'INVALID_USER_TOKEN', 'PROJECT_NUMBER_MISMATCH'].includes(code)) {
+  if (['INVALID_ID_TOKEN', 'TOKEN_EXPIRED', 'USER_DISABLED', 'USER_NOT_FOUND', 'INVALID_USER_TOKEN', 'PROJECT_NUMBER_MISMATCH', 'ID_TOKEN_REVOKED'].includes(code)) {
     fail(401, 'Ta session a expiré. Reconnecte-toi.');
   }
   if (response.status === 429 || code === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
@@ -87,6 +87,25 @@ function profile(user) {
   };
 }
 
+function verifyAccount(idToken, user) {
+  if (!user?.localId || user.disabled) fail(401, 'Ta session a expiré. Reconnecte-toi.');
+
+  // The lookup call authenticates the token before its claims are read here.
+  let claims;
+  try {
+    claims = JSON.parse(Buffer.from(idToken.split('.')[1], 'base64url').toString('utf8'));
+  } catch {
+    fail(401, 'Ta session a expiré. Reconnecte-toi.');
+  }
+  const validSince = Number(user.validSince ?? 0);
+  if (claims?.sub !== user.localId || claims.aud !== firebase.projectId ||
+      claims.iss !== `https://securetoken.google.com/${firebase.projectId}` ||
+      !Number.isSafeInteger(claims.auth_time) || !Number.isSafeInteger(validSince) || claims.auth_time < validSince) {
+    fail(401, 'Ta session a expiré. Reconnecte-toi.');
+  }
+  if (user.emailVerified !== true) fail(403, 'Confirme ton adresse e-mail pour accéder à ton profil.');
+}
+
 function contentSecurityPolicy() {
   const script = firebase ? ' https://www.gstatic.com https://apis.google.com' : '';
   const authOrigin = firebase ? `https://${firebase.authDomain}` : '';
@@ -114,8 +133,7 @@ async function handle(req, res, url, readBody, json) {
   if (!idToken || idToken.length > 8192) fail(401, 'Connecte-toi pour accéder à ton profil.');
   const { users } = await firebaseRequest('lookup', { idToken });
   const user = users?.[0];
-  if (!user?.localId || user.disabled) fail(401, 'Ta session a expiré. Reconnecte-toi.');
-  if (user.emailVerified !== true) fail(403, 'Confirme ton adresse e-mail pour accéder à ton profil.');
+  verifyAccount(idToken, user);
   if (reading) {
     json(res, 200, { profile: profile(user) });
     return true;
