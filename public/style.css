@@ -196,7 +196,7 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 
 .landing .new-scene{height:83%;filter:none;mask-image:linear-gradient(#000 0 72%,transparent 100%)}
 .new-moon{transform-box:fill-box;transform-origin:center;animation:new-moon 7s ease-in-out infinite;filter:drop-shadow(0 0 16px #b4caff)}
-.new-window{animation:new-window 2s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px #ffb84e)}
+.new-window{animation:none;filter:none}
 .new-village>g:nth-child(2n) .new-window{animation-delay:-1.3s}
 .new-hero{transform-box:fill-box;transform-origin:center bottom;animation:new-hero 3s ease-in-out infinite}
 .new-eyes{animation:new-eyes 4s infinite;filter:drop-shadow(0 0 4px #ff5399)}
@@ -330,3 +330,8 @@ html{background:#000}
 @keyframes chimney-occasional{0%{transform:translate(0,0) scale(.5);opacity:0}2%{opacity:.30}5%{opacity:.23}11%{transform:translate(7px,-29px) scale(1.45);opacity:0}11.01%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){#home .landing .chimney-source .chimney-plume{animation:none!important;opacity:0}}
 #app.reduce-motion #home .landing .chimney-source .chimney-plume{animation:none!important;opacity:0}
+
+/* Quiet night village: dark windows, subtle amber light, warm house borders. */
+#home .landing .new-village .new-window{animation:none!important;filter:none!important;opacity:1}
+#home .landing .new-village .window-lit{filter:drop-shadow(0 0 2.5px #ffb85b55);opacity:.88}
+#home .landing .new-village .window-dark{filter:none;opacity:1;stroke:#4b3329;stroke-width:.7}
