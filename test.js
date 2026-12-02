@@ -137,3 +137,27 @@ test('a profile update persists under the verified user ID', async (t) => {
     profile: { id: 'player-two', email: 'two@example.test', name: '', avatar: 0 },
   });
 });
+
+
+test('hangman reveals repeated letters, rejects whole words, and awards a single crown', async (t) => {
+  const {createServer}=require('./server');
+  const server=createServer({words:['TIREUR'],durations:{night:60000}});
+  t.after(()=>new Promise(resolve=>server.close(resolve)));
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base='http://127.0.0.1:'+server.address().port;
+  const req=(route,body,token)=>nativeFetch(base+'/api/'+route,{method:body?'POST':'GET',headers:{...(body?{'Content-Type':'application/json'}:{}),...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  const players=[];
+  for(let i=0;i<9;i++)players.push(await(await req('match',{name:'Player '+i})).json());
+  const token=players[0].token, act=(action,value)=>req('action',{action,value},token);
+  assert.equal((await(await req('state',null,token)).json()).state.puzzle.mask,'______');
+  assert.equal((await act('guess','TIREUR')).status,400);
+  assert.equal((await act('letter','TIREUR')).status,400);
+  let s=(await(await act('letter','R')).json()).state;
+  assert.equal(s.puzzle.mask,'__R__R');assert.equal(s.me.attempts,0);
+  assert.equal((await act('letter','R')).status,400);
+  s=(await(await act('letter','Z')).json()).state;assert.equal(s.me.attempts,1);
+  assert.equal((await(await req('state',null,players[1].token)).json()).state.puzzle.mask,'______');
+  for(const l of 'TIEU')s=(await(await act('letter',l)).json()).state;
+  assert.equal(s.phase,'day');assert.equal(s.me.crowns,1);
+  assert.equal((await act('letter','A')).status,400);
+});
