@@ -207,3 +207,21 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 @keyframes new-window{to{opacity:.55}}
 @keyframes new-hero{50%{transform:translateY(-7px) scale(1.025,.99)}}
 @keyframes new-eyes{0%,44%,50%,100%{opacity:1}47%{opacity:.1}}
+
+.landing{background:#10090e}.landing .new-scene{filter:none}
+.landing .new-hero{animation:none}
+.landing .hero-cape{transform-box:fill-box;transform-origin:top center;animation:wind-cape 5s ease-in-out infinite}
+.landing .new-eyes{transform-box:fill-box;animation:watch-eyes 8s ease-in-out infinite}
+.landing .new-moon{animation:gold-moon 12s ease-in-out infinite;filter:drop-shadow(0 0 18px #ffcf8877)}
+.landing .chimney-smoke{animation:smoke-rise 5s ease-out infinite}
+.landing .fx-cloud,.landing .fx-mist{background:radial-gradient(ellipse,#c66b4533,transparent 65%)}
+.landing .fx-rays{background:conic-gradient(from 220deg at 65% 23%,transparent,#ffcc801a 12deg,transparent 26deg,#ffcc8011 38deg,transparent 53deg)}
+.landing .contract{--edge:#ffbf69;--shine:#ffe3a3;background:linear-gradient(145deg,#c83242,#80192d 50%,#380d1b);box-shadow:inset 0 2px #ffd19a88,0 6px 0 #380c18,0 0 22px #ef3e4244}
+.landing .contract.training{--edge:#eac16e;--shine:#ffe9ad;background:linear-gradient(145deg,#795329,#3d2921 50%,#20141a);box-shadow:inset 0 2px #ffe2a077,0 6px 0 #170d12,0 0 22px #e6a84533}
+.landing .landing-bottom button{background:linear-gradient(145deg,#493121,#1d1316);border-color:#b38b51;color:#ffe1a0}
+.landing .landing-title h1>span{background:linear-gradient(#fff6d8,#d6ad70);background-clip:text}
+.landing .landing-title strong{background:linear-gradient(#ffc09c,#ed4145 45%,#a4122d);background-clip:text}
+@keyframes wind-cape{0%,100%{transform:skewX(0)}50%{transform:skewX(-4deg) scaleX(1.035)}}
+@keyframes watch-eyes{0%,20%,80%,100%{transform:translateX(0);opacity:1}30%,45%{transform:translateX(-4px)}50%{opacity:.1}55%,70%{transform:translateX(4px);opacity:1}}
+@keyframes gold-moon{50%{filter:drop-shadow(0 0 28px #ffcf8899)}}
+@keyframes smoke-rise{0%{transform:translate(0,8px);opacity:0}25%{opacity:.35}100%{transform:translate(15px,-35px);opacity:0}}
