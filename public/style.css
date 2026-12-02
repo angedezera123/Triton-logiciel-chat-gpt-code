@@ -193,3 +193,17 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 @keyframes eyes-live{50%{opacity:.35}65%{opacity:1}}
 @keyframes cloak-live{50%{transform:skewX(3deg) scaleX(1.04)}}
 @media(prefers-reduced-motion:reduce){.landing *, .landing *:before,.landing *:after{animation:none!important}}
+
+.landing .new-scene{height:83%;filter:none;mask-image:linear-gradient(#000 0 72%,transparent 100%)}
+.new-moon{transform-box:fill-box;transform-origin:center;animation:new-moon 7s ease-in-out infinite;filter:drop-shadow(0 0 16px #b4caff)}
+.new-window{animation:new-window 2s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px #ffb84e)}
+.new-village>g:nth-child(2n) .new-window{animation-delay:-1.3s}
+.new-hero{transform-box:fill-box;transform-origin:center bottom;animation:new-hero 3s ease-in-out infinite}
+.new-eyes{animation:new-eyes 4s infinite;filter:drop-shadow(0 0 4px #ff5399)}
+.landing .landing-title{margin-bottom:20px;text-shadow:0 3px 6px #160c42}
+.landing .contract{background:linear-gradient(145deg,#fa527f,#a51d69 50%,#661b78);box-shadow:inset 0 2px #ffc3df99,0 6px 0 #47134f,0 0 22px #ed429c55}
+.landing .contract.training{background:linear-gradient(145deg,#47bfff,#405ce0 50%,#6333a8);box-shadow:inset 0 2px #d0efff99,0 6px 0 #26246b,0 0 22px #638dff55}
+@keyframes new-moon{50%{transform:translateY(-5px);filter:drop-shadow(0 0 25px #cbd9ff)}}
+@keyframes new-window{to{opacity:.55}}
+@keyframes new-hero{50%{transform:translateY(-7px) scale(1.025,.99)}}
+@keyframes new-eyes{0%,44%,50%,100%{opacity:1}47%{opacity:.1}}
