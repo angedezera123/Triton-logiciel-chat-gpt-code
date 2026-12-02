@@ -1,0 +1,13 @@
+{
+  "name": "reunion-assassins-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jeu multijoueur indépendant pour neuf joueurs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
