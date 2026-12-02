@@ -244,3 +244,15 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 .landing .landing-bottom button{background:#21171a!important;border:1px solid #795b3b!important;box-shadow:none!important;filter:none!important}
 .landing .landing-bottom button:before,.landing .landing-bottom button:after{display:none!important}
 .landing .fx-ember{background:#e8a65a!important;box-shadow:0 0 5px #e8a65a!important}
+
+.landing .mask-scene{position:absolute;inset:0;width:100%;height:78%;z-index:0;filter:none!important;opacity:1!important;mask-image:linear-gradient(#000 0 76%,transparent 100%);pointer-events:none}
+.landing .opening-eyes{transform-box:fill-box;transform-origin:center;animation:open-mask-eyes 9s infinite;filter:drop-shadow(0 0 5px #ff345c)}
+@keyframes open-mask-eyes{0%,12%{transform:scaleY(0)}25%,65%{transform:scaleY(1)}69%{transform:scaleY(.05)}73%,90%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.purple-moon{animation:purple-moon 8s ease-in-out infinite;filter:drop-shadow(0 0 10px #a91a3b66)}
+@keyframes purple-moon{50%{filter:drop-shadow(0 0 23px #a91a3b99)}}
+.mask-window{animation:mask-window 2s ease-in-out infinite alternate}
+@keyframes mask-window{to{opacity:.45}}
+.landing .landing-title{position:relative;z-index:3}
+.landing .landing-buttons .contract{border:2px solid #b78a54!important;border-radius:4px;background:linear-gradient(115deg,#62162b,#260d18)!important}
+.landing .landing-buttons .contract.training{background:linear-gradient(115deg,#29201d,#120d11)!important}
+.landing .landing-buttons .contract span{font-family:Georgia,serif;letter-spacing:.08em}
