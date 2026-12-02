@@ -526,3 +526,39 @@ html { background: #000; }
 .hangman-hint{font-size:12px;text-align:center;opacity:.8;margin:9px 0 0}
 #training-keys .keyrow button.hit,#puzzle .keyrow button.hit{background:#315c41;color:#e5f4e5;opacity:1}
 #training-keys .keyrow button.miss,#puzzle .keyrow button.miss{background:#663136;color:#efc4c4;opacity:1}
+
+/* Dedicated night challenge — original interface inspired by mobile social deduction games. */
+#app.night #game:has(#puzzle:not([hidden])){background:#283343}
+#app.night #game:has(#puzzle:not([hidden])) #board{display:none}
+#app.night #game:has(#puzzle:not([hidden])) #actions{display:none}
+#puzzle{padding:10px 8px 12px;background:#283343;border:0;text-align:center}
+#puzzle .assassin-puzzle-card,#training-dialog .assassin-puzzle-card{color:#303b48;background:#e8ebee;border:1px solid #bac3ce;border-radius:10px;overflow:hidden;padding:0 0 12px;box-shadow:0 4px 12px #111b2b55;text-align:center}
+.assassin-puzzle-heading{display:flex;align-items:center;text-align:left;gap:10px;padding:12px;background:#f4f5f7;border-bottom:1px solid #c8cfd7}
+.assassin-puzzle-heading>div{flex:1;min-width:0}
+.assassin-puzzle-heading h2,#training-dialog .assassin-puzzle-heading h2{color:#333e4b;font-size:19px;font-weight:800;letter-spacing:0;margin:0 0 3px;line-height:1.2}
+.assassin-puzzle-heading p{color:#6b7684;font-size:11px;line-height:1.35;margin:0}
+.puzzle-crown{font:700 33px/1 Georgia,serif;color:#b7842c;text-shadow:0 1px #fff3c1;background:#f7e5b4;border:1px solid #d6bc7e;border-radius:8px;width:42px;height:42px;display:grid;place-items:center;flex-shrink:0}
+.puzzle-night{font-size:10px;letter-spacing:.07em;color:#6b7480;background:#e3e7ed;border-radius:4px;padding:5px 6px;font-weight:750;white-space:nowrap}
+.puzzle-playfield{display:flex;flex-direction:column;justify-content:center;min-height:180px;padding:18px 9px 16px}
+.puzzle-lives{display:flex;justify-content:center;gap:8px;align-items:center}
+.hangman-heart{font-size:27px;line-height:1;color:#df5c72;text-shadow:0 2px #b43e54}
+.hangman-heart.lost{color:#aab1bb;text-shadow:none}
+.puzzle-lives-text{margin:8px 0 2px;color:#66717e;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+#puzzle .hangman-word,#training-dialog #training-word{display:flex;justify-content:center;align-content:center;flex-wrap:wrap;gap:12px 13px;min-height:56px;margin:17px 0 0;text-align:center}
+#puzzle .hangman-group,#training-dialog .hangman-group{display:inline-flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:100%}
+#puzzle .hangman-letter,#training-dialog .hangman-letter{color:#374454;font-size:clamp(16px,4.8vw,23px);font-weight:800;width:clamp(16px,5.2vw,27px);min-height:33px;border:0;border-bottom:3px solid #838f9f;border-radius:0;background:transparent;text-shadow:none}
+#puzzle .hangman-letter.revealed,#training-dialog .hangman-letter.revealed{border-color:#5a9c77;color:#2e6d4a}
+.puzzle-keyboard{padding:11px 6px 9px;border-top:1px solid #c8cfd7;background:#ccd3dc}
+#puzzle .keys,#training-keys{gap:7px;margin:0}
+#puzzle .keyrow,#training-keys .keyrow{gap:4px;justify-content:center}
+#puzzle .keyrow button,#training-keys .keyrow button{flex:0 1 calc((100% - 36px)/10);height:clamp(40px,10.5vw,47px);border:1px solid #aeb8c5;border-radius:5px;box-shadow:0 2px 0 #9da8b7;background:linear-gradient(#fff,#f3f5f7);color:#354153;font-size:clamp(15px,4vw,20px);font-weight:750;padding:0;min-width:0;touch-action:manipulation;user-select:none}
+#puzzle .keyrow button:active:not(:disabled),#training-keys .keyrow button:active:not(:disabled){background:#d8e2ed;box-shadow:none;transform:translateY(2px)}
+#puzzle .keyrow button.hit,#training-keys .keyrow button.hit{background:#68a786;color:#fff;border-color:#53886c;box-shadow:0 2px 0 #508266;opacity:1}
+#puzzle .keyrow button.miss,#training-keys .keyrow button.miss{background:#d27b85;color:#fff;border-color:#b96570;box-shadow:0 2px 0 #b3636d;opacity:1}
+#puzzle .keyrow button:disabled:not(.hit):not(.miss),#training-keys .keyrow button:disabled:not(.hit):not(.miss){opacity:.42}
+#puzzle .hangman-hint,#training-dialog .hangman-hint{margin:12px 10px 0;color:#526174;opacity:1;font-size:12px;font-weight:600;min-height:15px}
+#training-dialog{padding:0;width:min(96%,440px);max-width:440px;background:transparent;border:0;border-radius:10px;overflow-y:auto;max-height:94dvh;color:#303b48}
+#training-dialog .assassin-puzzle-card{padding-bottom:14px}
+#training-dialog .puzzle-close{background:#e2e6eb;color:#536171;font-size:23px;border:1px solid #cbd2dc;border-radius:5px;min-width:33px;height:33px;line-height:1;padding:0}
+#training-dialog #training-next{width:calc(100% - 28px);margin:13px 14px 0;color:#394655;background:#f7f8fa;border:1px solid #b9c3cf;box-shadow:0 2px 0 #aeb8c5}
+@media(max-width:350px){.puzzle-keyboard{padding-inline:4px}#puzzle .keyrow,#training-keys .keyrow{gap:3px}#puzzle .keyrow button,#training-keys .keyrow button{flex-basis:calc((100% - 27px)/10)}.assassin-puzzle-heading{padding:9px;gap:7px}}
