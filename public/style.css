@@ -266,3 +266,13 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 .landing .sky-meteor{animation:sky-meteor-flight 11s linear infinite;opacity:0}
 .landing .sky-meteor.second{animation-delay:-6s;animation-duration:17s}
 @keyframes sky-meteor-flight{0%,65%{opacity:0;transform:translate(20px,-35px)}68%{opacity:1}78%{opacity:0;transform:translate(300px,125px)}100%{opacity:0;transform:translate(300px,125px)}}
+
+.landing .sky-star{animation:sky-twinkle 4s ease-in-out infinite;opacity:.65}
+.landing .sky-aura{transform-box:fill-box;transform-origin:center;animation:sky-aura 8s ease-in-out infinite}
+.landing .sky-ribbon{animation:sky-ribbon 13s ease-in-out infinite alternate}
+.landing .sky-comet{opacity:0;animation:sky-comet 11s linear infinite}
+.landing .sky-comet.second{animation-delay:-5s;animation-duration:17s}
+@keyframes sky-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes sky-aura{0%,100%{opacity:.5;transform:scale(.94)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes sky-ribbon{from{transform:translate(-20px,-8px)}to{transform:translate(24px,13px)}}
+@keyframes sky-comet{0%,70%{opacity:0;transform:translate(30px,20px)}73%{opacity:1}82%{opacity:0;transform:translate(440px,165px)}100%{opacity:0;transform:translate(440px,165px)}}
