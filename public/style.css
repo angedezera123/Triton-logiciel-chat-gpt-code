@@ -45,3 +45,22 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 @keyframes orb-breathe{50%{transform:scale(1.035);box-shadow:inset -12px -18px 55px #000b,inset 0 0 3px #a8b7d5,0 0 95px #716b9b55}}
 @keyframes orbit{to{transform:rotate(360deg)}}@keyframes ruby-pulse{50%{filter:drop-shadow(0 0 22px #f45163aa)}}@keyframes title-arrive{from{opacity:0;transform:translateY(22px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}@keyframes menu-arrive{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}@keyframes metal-sweep{0%,55%{transform:translateX(-70%)}85%,100%{transform:translateX(70%)}}@keyframes mist-drift{to{transform:translate(15%,-12%) scale(1.15)}}@keyframes ember-rise{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.8}80%{opacity:.45}100%{opacity:0;transform:translate(35px,-85vh) scale(.1)}}
 @media(max-height:650px){.contract,.contract.training{min-height:58px;padding-block:12px}.landing-buttons{gap:12px}}
+
+.ember-0{--left:7%;--duration:8s;--delay:-0s}
+.ember-1{--left:44%;--duration:9s;--delay:-3s}
+.ember-2{--left:81%;--duration:10s;--delay:-6s}
+.ember-3{--left:18%;--duration:11s;--delay:-9s}
+.ember-4{--left:55%;--duration:12s;--delay:-12s}
+.ember-5{--left:92%;--duration:13s;--delay:-2s}
+.ember-6{--left:29%;--duration:14s;--delay:-5s}
+.ember-7{--left:66%;--duration:8s;--delay:-8s}
+.ember-8{--left:3%;--duration:9s;--delay:-11s}
+.ember-9{--left:40%;--duration:10s;--delay:-1s}
+.ember-10{--left:77%;--duration:11s;--delay:-4s}
+.ember-11{--left:14%;--duration:12s;--delay:-7s}
+.ember-12{--left:51%;--duration:13s;--delay:-10s}
+.ember-13{--left:88%;--duration:14s;--delay:-0s}
+.ember-14{--left:25%;--duration:8s;--delay:-3s}
+.ember-15{--left:62%;--duration:9s;--delay:-6s}
+.ember-16{--left:99%;--duration:10s;--delay:-9s}
+.ember-17{--left:36%;--duration:11s;--delay:-12s}
