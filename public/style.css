@@ -315,3 +315,18 @@ html{background:#000}
 @keyframes chimney-puff{0%{transform:translate(0,0) scale(.48);opacity:0}12%{opacity:.42}35%{opacity:.32}100%{transform:translate(9px,-32px) scale(1.65);opacity:0}}
 @media(prefers-reduced-motion:reduce){#home .landing .chimney-plume{animation:none!important;opacity:.22}}
 #app.reduce-motion .chimney-plume{animation:none!important;opacity:.22}
+
+/* Sparse, softly drifting chimney smoke: only one or two chimneys visible at once. */
+#home .landing .chimney-source .chimney-plume{animation:chimney-occasional 54s linear infinite;opacity:0}
+#home .landing .chimney-source:nth-child(1) .chimney-plume{animation-delay:0s}
+#home .landing .chimney-source:nth-child(2) .chimney-plume{animation-delay:-30s}
+#home .landing .chimney-source:nth-child(3) .chimney-plume{animation-delay:-12s}
+#home .landing .chimney-source:nth-child(4) .chimney-plume{animation-delay:-42s}
+#home .landing .chimney-source:nth-child(5) .chimney-plume{animation-delay:-24s}
+#home .landing .chimney-source:nth-child(6) .chimney-plume{animation-delay:-48s}
+#home .landing .chimney-source:nth-child(7) .chimney-plume{animation-delay:-6s}
+#home .landing .chimney-source:nth-child(8) .chimney-plume{animation-delay:-36s}
+#home .landing .chimney-source:nth-child(9) .chimney-plume{animation-delay:-18s}
+@keyframes chimney-occasional{0%{transform:translate(0,0) scale(.5);opacity:0}2%{opacity:.30}5%{opacity:.23}11%{transform:translate(7px,-29px) scale(1.45);opacity:0}11.01%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#home .landing .chimney-source .chimney-plume{animation:none!important;opacity:0}}
+#app.reduce-motion #home .landing .chimney-source .chimney-plume{animation:none!important;opacity:0}
