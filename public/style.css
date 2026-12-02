@@ -294,3 +294,13 @@ html{background:#000}
 @keyframes quiet-cape{0%,72%,100%{transform:none}81%{transform:skewX(-1.6deg) scaleX(1.012)}90%{transform:none}}
 @keyframes quiet-eyes{0%,75%,100%{transform:none;opacity:1}78%{transform:translateX(-1px);opacity:1}80%{opacity:.1}82%,92%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#home .landing .sky-star,#home .landing .hero-cape,#home .landing .new-eyes{animation:none!important}}
+
+/* Large centered moon behind the raised title */
+#home .landing{min-height:max(100dvh,580px)}
+#home .landing .landing-title{position:absolute;top:clamp(54px,12dvh,112px);left:0;right:0;width:100%;margin:0;padding:0 12px;isolation:isolate;z-index:3}
+#home .landing .landing-title h1{position:relative;z-index:1;gap:3px}
+#home .landing .landing-title .centered-moon{position:absolute;z-index:0;top:50%;left:50%;width:min(68%,310px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 29% 34%,#777c851b 0 11%,transparent 12%),radial-gradient(ellipse at 65% 64%,#62687324 0 15%,transparent 16%),radial-gradient(circle at 34% 26%,#e0e0d8 0%,#b4b8bd 48%,#80868f 84%,#6a707b 100%);box-shadow:0 0 16px 3px #dce5f12c,0 0 45px 7px #cbd9ed15;pointer-events:none}
+#home .landing .landing-title h1 span,#home .landing .landing-title h1 small,#home .landing .landing-title h1 strong{text-shadow:0 2px 3px #14141b,0 0 6px #0009!important}
+#home .landing .landing-title h1 small{color:#f2e5d0!important}
+#home .landing .landing-title h1 strong{color:#e54a50!important;-webkit-text-fill-color:#e54a50!important}
+@media(max-height:650px){#home .landing .landing-title{top:48px}#home .landing .landing-title .centered-moon{width:min(60%,240px)}}
