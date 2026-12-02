@@ -276,3 +276,21 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 @keyframes sky-aura{0%,100%{opacity:.5;transform:scale(.94)}50%{opacity:1;transform:scale(1.12)}}
 @keyframes sky-ribbon{from{transform:translate(-20px,-8px)}to{transform:translate(24px,13px)}}
 @keyframes sky-comet{0%,70%{opacity:0;transform:translate(30px,20px)}73%{opacity:1}82%{opacity:0;transform:translate(440px,165px)}100%{opacity:0;transform:translate(440px,165px)}}
+
+/* Black night, natural stars and quieter character animation */
+html{background:#000}
+#home .landing{background:#000!important}
+#home .landing .new-scene{filter:none!important}
+#home .landing .sky-aura,#home .landing .sky-ribbon,#home .landing .new-moon,#home .landing .fx-stars,#home .landing .fx-ember,#home .landing .landing-orb,#home .landing .sky-comet,#home .landing .sky-meteor{display:none!important}
+#home .landing .sky-star{animation:none;opacity:.63;filter:none}
+#home .landing .sky-star:nth-of-type(3n){opacity:.36}
+#home .landing .sky-star:nth-of-type(7n){opacity:.85}
+#home .landing .sky-star:nth-of-type(11n){animation:quiet-twinkle 17s -6s ease-in-out infinite}
+#home .landing .sky-star:nth-of-type(13n){animation:quiet-twinkle 23s -13s ease-in-out infinite}
+#home .landing .new-hero{animation:none}
+#home .landing .hero-cape{animation:quiet-cape 24s ease-in-out infinite}
+#home .landing .new-eyes{animation:quiet-eyes 29s ease-in-out infinite}
+@keyframes quiet-twinkle{0%,55%,100%{opacity:.55}68%{opacity:.9}81%{opacity:.3}}
+@keyframes quiet-cape{0%,72%,100%{transform:none}81%{transform:skewX(-1.6deg) scaleX(1.012)}90%{transform:none}}
+@keyframes quiet-eyes{0%,75%,100%{transform:none;opacity:1}78%{transform:translateX(-1px);opacity:1}80%{opacity:.1}82%,92%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#home .landing .sky-star,#home .landing .hero-cape,#home .landing .new-eyes{animation:none!important}}
