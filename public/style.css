@@ -139,3 +139,25 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 @keyframes button-breathe{50%{box-shadow:inset 0 1px #c5d6f277,0 0 16px #9fbaff28}}
 @keyframes tile-atmosphere{to{opacity:.35;transform:translateX(3px)}}
 @keyframes crown-shine{50%{filter:drop-shadow(0 0 9px #ffd26bcc);transform:translateY(-2px)}}
+
+/* Premium animated menu controls */
+.landing-buttons{width:100%;max-width:410px;align-self:center;gap:14px}
+.landing-buttons .contract{--edge:#ff697d;--surface:#391329;--shine:#ffb5a4;display:flex;align-items:center;justify-content:space-between;isolation:isolate;overflow:hidden;border:0;border-radius:12px;min-height:84px;padding:15px 23px;background:linear-gradient(125deg,#611e3d,#26152d 60%,#15182b);box-shadow:0 8px 22px #0009,0 0 18px #f73e622b;transition:transform .18s,filter .18s}
+.landing-buttons .contract.training{--edge:#91baff;--surface:#172943;--shine:#d4eaff;background:linear-gradient(125deg,#304b78,#1c2948 60%,#141b30);box-shadow:0 8px 22px #0009,0 0 18px #609bff25}
+.landing-buttons .contract:before{inset:0;border:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--menu-angle),#ffffff12,var(--edge),#ffffffbb,var(--edge),#ffffff12 55%);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:menu-border 4s linear infinite;z-index:2;pointer-events:none}
+.landing-buttons .contract:after{inset:0;background:linear-gradient(115deg,transparent 25%,#fff0 40%,#ffffff26 49%,#ffffff09 55%,transparent 65%);animation:button-glint 3.8s linear infinite;z-index:0}
+.landing-buttons .contract span,.landing-buttons .contract em{position:relative;z-index:1}
+.landing-buttons .contract span{font-size:clamp(15px,4.4vw,20px);font-weight:850;letter-spacing:.065em;color:#fff;text-shadow:0 2px 3px #0008}
+.landing-buttons .contract span small{font-size:10px;letter-spacing:.16em;color:var(--shine)}
+.landing-buttons .contract em{display:grid;place-items:center;width:46px;height:46px;color:var(--shine);border:1px solid #ffffff25;border-radius:10px;background:#ffffff09;animation:icon-float 3s ease-in-out infinite}
+.landing-buttons .contract em svg{width:31px;height:31px;filter:drop-shadow(0 0 5px var(--edge))}
+.landing-buttons .contract:active{transform:scale(.96);filter:brightness(1.35)}
+.landing-buttons .contract:focus-visible{outline:2px solid white;outline-offset:3px}
+.landing-bottom button{border-radius:10px;background:linear-gradient(145deg,#2c344b,#13182a);border:1px solid #7d8caa66;min-height:50px;color:#eef3ff;letter-spacing:.1em;transition:transform .18s,filter .18s}
+.landing-bottom button:active{transform:scale(.95);filter:brightness(1.4)}
+@property --menu-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes menu-border{to{--menu-angle:360deg}}
+@keyframes button-glint{0%{transform:translateX(-110%)}55%,100%{transform:translateX(110%)}}
+@keyframes icon-float{50%{transform:translateY(-3px);filter:brightness(1.25)}}
+@media(max-height:650px){.landing-buttons{gap:8px}.landing-buttons .contract{min-height:60px;padding:8px 16px}.landing-buttons .contract em{width:38px;height:38px}.landing-bottom button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.landing *, .landing *:before,.landing *:after{animation:none!important}}
