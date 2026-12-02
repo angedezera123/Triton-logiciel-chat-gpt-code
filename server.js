@@ -1,7 +1,110 @@
 'use strict';
 const http=require('node:http'), fs=require('node:fs'), path=require('node:path'), crypto=require('node:crypto');
-const WORDS=['LOUP GAROU','VOYANTE','SORCIÈRE','CHASSEUR','TUEUR EN SÉRIE','GOUROU','LOUP TOXIQUE','NÉCROMANCIEN','CHAPERON ROUGE','MÉDIUM','PYROMANE','ASTRONOME','BOMBARDEUR','DÉTECTIVE','ILLUSIONNISTE','PACIFISTE','FORGERON','DOCTEUR','BANDIT','FOU','CUPIDON','LOUP ALPHA','GARDE DU CORPS','MAIRE','PRÊTRE','MARCHAND'];
+// French role names documented by the community wiki (Rôles, Assassin); source: https://wolvesville.fandom.com/fr/wiki/R%C3%B4les
+// The exact private word pool of the official minigame is not published.
+const WORDS=[
+  "Villageois",
+  "Docteur",
+  "Gardien de nuit",
+  "Boucher",
+  "Garde du corps",
+  "Bodybuilder",
+  "Apprentie voyante",
+  "Sentinelle",
+  "Tireur",
+  "Garnement",
+  "Geôlier",
+  "Chevalier noir",
+  "Courtisane",
+  "Dame blanche",
+  "Prêtre",
+  "Arbalétrier",
+  "Juge",
+  "Voyante",
+  "Analyste",
+  "Voyante d'aura",
+  "Voyante d'esprit",
+  "Parieur",
+  "Détective",
+  "Médecin légiste",
+  "Shérif",
+  "Violoniste",
+  "Médium",
+  "Ritualiste",
+  "Prestidigitateur",
+  "Maire",
+  "Boulanger",
+  "Grand-mère grincheuse",
+  "Pasteur",
+  "Sorcière",
+  "Forgeron",
+  "Astronome",
+  "Commère",
+  "Vengeur",
+  "Liseur de bonne aventure",
+  "Carillonneur",
+  "Chasseur de bêtes",
+  "Trappeur",
+  "Réfractaire",
+  "Enfant fleur",
+  "Pacifiste",
+  "Cupidon",
+  "Président",
+  "Villageois maudit",
+  "Pilleur de tombe",
+  "Rôdeur",
+  "Père Noël",
+  "Lapin de Pâques",
+  "Potiroi de l'épouvante",
+  "Loup-Garou",
+  "Jeune loup",
+  "Loup-Parasite",
+  "Loup-Chaton",
+  "Loup-Influenceur",
+  "Loup-Cauchemar",
+  "Loup-Vaudou",
+  "Loup-Ragan",
+  "Loup des marais",
+  "Loup-Chaman",
+  "Fi-Loup",
+  "Loup confus",
+  "Loup-Nécrologue",
+  "Loup-Gardien",
+  "Loup-Pacifiste",
+  "Loup-Gélatineux",
+  "Loup de l'ombre",
+  "Loup-Toxique",
+  "Loup-Berserker",
+  "Loup-Alpha",
+  "Loup-Invocateur",
+  "Loup-Têtu",
+  "Loup-Voyant",
+  "Sorcier",
+  "Loup-Devin",
+  "Fan des loups",
+  "Fou",
+  "Chasseur de têtes",
+  "Anarchiste",
+  "Tueur en série",
+  "Cannibale",
+  "Détective malfaisant",
+  "Pyromane",
+  "Bombardier",
+  "Alchimiste",
+  "Sirène",
+  "Corrupteur",
+  "Illusionniste",
+  "Bandit",
+  "Complice",
+  "Gourou",
+  "Zombie",
+  "Instigateur",
+  "Assassin"
+];
+const ALIASES={'ARBALÉTRIER':["TIREUR D’ÉLITE"], 'BOMBARDIER':['BOMBARDEUR']};
 const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]+/g,' ').trim();
+const compact=s=>normalize(s).replace(/ /g,'');
+function acceptGuess(guess,word){const g=compact(guess);if(!g)return false;if(g===compact(word))return true;const entry=Object.entries(ALIASES).find(([name])=>compact(name)===compact(word));return !!entry&&entry[1].some(a=>compact(a)===g)}
 const token=()=>crypto.randomBytes(24).toString('hex');
 const random=a=>a[crypto.randomInt(a.length)];
 const fail=(msg,status=400)=>{throw Object.assign(new Error(msg),{status})};
@@ -32,7 +135,7 @@ function createServer(options={}){
  function action(r,p,b,key){const a=b.action,target=lookup(r,b.target);if(a==='leave'){if(r.phase!=='lobby'&&r.phase!=='end')fail('Tu peux fermer la page et revenir dans la partie.');remove(r,p);return {left:true}}
  if(a==='start')fail('La partie est lancée automatiquement par le serveur.',403);
  else if(a==='chat'){const text=String(b.text||'').trim().slice(0,300);if(!text)fail('Message vide.');if(now()-p.lastChat<600)fail('Attends un instant avant de renvoyer un message.',429);if(r.phase==='end')fail('La partie est terminée.');if(b.target){if(!target||target.id===p.id||target.alive!==p.alive)fail('Destinataire indisponible.');p.lastChat=now();log(r,text,'private',p.id,target.id)}else{p.lastChat=now();log(r,text,r.phase==='lobby'?'public':r.phase==='jury'?'public':p.alive?'living':'dead',p.id)}}
- else if(a==='letter'||a==='guess'){if(r.phase!=='night'||!p.alive||p.solved||r.crownWinner||p.attempts>=5)fail('Le défi est terminé pour toi.');if(a==='letter'){const l=normalize(b.value);if(!/^[A-Z]$/.test(l)||p.letters.includes(l))fail('Lettre invalide ou déjà utilisée.');p.letters.push(l);if(!r.word.includes(l))p.attempts++;p.solved=r.word.split('').every(c=>c===' '||p.letters.includes(c))}else{const g=normalize(b.value);if(!g)fail('Écris un rôle.');p.solved=g===r.word;if(!p.solved)p.attempts++}if(p.solved){r.crownWinner=p.id;p.crowns++;log(r,`${p.name} a remporté la couronne du Geek !`);day(r)}else touch(r)}
+ else if(a==='letter'||a==='guess'){if(r.phase!=='night'||!p.alive||p.solved||r.crownWinner||p.attempts>=5)fail('Le défi est terminé pour toi.');if(a==='letter'){const l=normalize(b.value);if(!/^[A-Z]$/.test(l)||p.letters.includes(l))fail('Lettre invalide ou déjà utilisée.');p.letters.push(l);if(!r.word.includes(l))p.attempts++;p.solved=r.word.split('').every(c=>c===' '||p.letters.includes(c))}else{const g=normalize(b.value);if(!g)fail('Écris un rôle.');p.solved=acceptGuess(g,r.word);if(!p.solved)p.attempts++}if(p.solved){r.crownWinner=p.id;p.crowns++;log(r,`${p.name} a remporté la couronne du Geek !`);day(r)}else touch(r)}
  else if(a==='protect'){if(r.phase!=='day'||!p.alive||p.crowns<1||!target?.alive||target.protected)fail('Couronne ou cible indisponible.');p.crowns--;target.protected=true;log(r,`${p.name} protège ${target.name} avec une couronne.`)}
  else if(a==='vote'){const juryVote=r.phase==='jury';if(!['vote','tie','jury'].includes(r.phase)||(juryVote?p.alive:!p.alive))fail('Tu ne peux pas voter maintenant.');if(b.target!==null&&(!target?.alive||target.id===p.id||(!juryVote&&target.protected)||(r.phase==='tie'&&!r.tied.includes(target.id))))fail('Cible non autorisée.');r.votes[p.id]=b.target;touch(r)}
  else fail('Action inconnue.');return {state:view(r,p)}}
@@ -44,4 +147,4 @@ function createServer(options={}){
  const loop=setInterval(()=>{for(const r of rooms.values()){prune(r);if(!rooms.has(r.code))continue;advance(r);if(now()-r.updated>4*3600000&&r.players.every(p=>now()-p.seen>4*3600000)){rooms.delete(r.code);for(const [k,s] of sessions)if(s.code===r.code)sessions.delete(k)}}},200);loop.unref();server.on('close',()=>clearInterval(loop));return server;
 }
 if(require.main===module){const port=Number(process.env.PORT)||3000;createServer().listen(port,'0.0.0.0',()=>console.log(`Réunion des assassins : http://localhost:${port}`))}
-module.exports={createServer};
+module.exports={createServer,WORDS,normalize,acceptGuess};
