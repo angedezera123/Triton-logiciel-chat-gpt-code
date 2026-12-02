@@ -94,3 +94,21 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 .contract span small{color:#e3a8a2}.contract em{color:#ff8c83}.contract.training em{color:#c6c7f1}
 .fx-mist{background:radial-gradient(ellipse,#7862bd40,transparent 65%)}.fx-ember{background:#ffbc83;box-shadow:0 0 7px 2px #ff5a5299}
 @keyframes eclipse-light{50%{filter:drop-shadow(0 0 20px #e64b5288) drop-shadow(0 0 48px #ac284c66)}}
+
+/* HDR-inspired finish, selective bloom without blurring text */
+.scene-art{filter:saturate(1.16) contrast(1.16);height:78%}
+.moon-hdr{filter:drop-shadow(0 0 6px #dce8ff99) drop-shadow(0 0 24px #92b8ff55) drop-shadow(0 0 48px #778fff33)}
+.landing{background:radial-gradient(ellipse at 50% 20%,#17223d,#080912 65%);}
+.landing-title h1>span{background:linear-gradient(180deg,#fff 0%,#f8fbff 42%,#9fb5d6 100%);background-clip:text;filter:drop-shadow(0 0 2px #e6f0ff88) drop-shadow(0 3px 3px #000)}
+.landing-title strong{background:linear-gradient(180deg,#ffe1ce 0%,#ff9182 24%,#ff415c 60%,#c61748 100%);background-clip:text;filter:drop-shadow(0 0 3px #ff667899) drop-shadow(0 0 13px #f7385266) drop-shadow(0 3px 4px #000)}
+.contract{border-color:#b35b70;background:linear-gradient(115deg,#611e37,#28162c 52%,#141727);box-shadow:inset 0 1px #ffc5b977,0 0 16px #f44c6022,0 5px 20px #0009}
+.contract.training{border-color:#7488ad;background:linear-gradient(115deg,#303e60,#161d32);box-shadow:inset 0 1px #d5e5ff55,0 0 14px #799fff22}
+.contract:after{background:linear-gradient(110deg,transparent 44%,#ffe4d31c 48%,#fff5ed66 50%,transparent 55%)}
+.landing-bottom button{border-color:#62718d;box-shadow:inset 0 1px #c5d6f244,0 0 12px #9fbaff15}
+.fx-ember{background:#fff1b7;box-shadow:0 0 3px 1px #ffcc8d,0 0 9px 2px #ff554d88}
+#app:has(#game:not([hidden])) .tile .figure svg{filter:saturate(1.18) contrast(1.1) drop-shadow(0 2px 3px #0009)}
+#app:has(#game:not([hidden])) .tile:not(.dead):not(.empty){box-shadow:inset 0 1px #b3d3f333,inset 0 -12px 20px #080e1a55}
+#app:has(#game:not([hidden])) .tile .nick{color:#f7fbff;text-shadow:0 1px 3px #000,0 0 5px #d2e6ff55}
+#app:has(#game:not([hidden])) .tile .crown{filter:drop-shadow(0 0 5px #ffd26b99)}
+#app:has(#game:not([hidden])) .primary{background:linear-gradient(#ff6a87,#c62f5c);box-shadow:inset 0 1px #ffc3d277,0 0 12px #ed426633}
+#app:has(#game:not([hidden])) .phasebar b{color:#ff8497;text-shadow:0 0 8px #f44d7166}
