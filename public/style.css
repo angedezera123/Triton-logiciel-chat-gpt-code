@@ -112,3 +112,30 @@ html{background:#080910}#app:has(#home:not([hidden])){background:#090a12;color:#
 #app:has(#game:not([hidden])) .tile .crown{filter:drop-shadow(0 0 5px #ffd26b99)}
 #app:has(#game:not([hidden])) .primary{background:linear-gradient(#ff6a87,#c62f5c);box-shadow:inset 0 1px #ffc3d277,0 0 12px #ed426633}
 #app:has(#game:not([hidden])) .phasebar b{color:#ff8497;text-shadow:0 0 8px #f44d7166}
+
+/* Continuous cinematic motion; separate sky, foreground and interface */
+.landing{isolation:isolate;overflow:hidden;background:#070a15}
+.scene-art{z-index:0;height:85%;pointer-events:none;mask-image:linear-gradient(#000 0 62%,transparent 98%)}
+.fx-layer{z-index:1}.landing-title,.landing-buttons{z-index:3;position:relative}
+.moon-hdr{filter:drop-shadow(0 0 8px #cbdcff88) drop-shadow(0 0 25px #729bff44)}
+.fx-cloud{position:absolute;left:-65%;width:180%;height:19%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#8ca6d32b,transparent 65%);filter:blur(16px);pointer-events:none;mix-blend-mode:screen}
+.cloud-a{top:14%;animation:cloud-pass 24s linear infinite}.cloud-b{top:33%;opacity:.6;animation:cloud-pass 32s -15s linear infinite reverse}
+.fx-rays{position:absolute;inset:-25% -35% 20%;background:conic-gradient(from 220deg at 65% 23%,transparent 0deg,#a8c6ff12 12deg,transparent 26deg,#a8c6ff0b 38deg,transparent 53deg);mask-image:radial-gradient(ellipse at 60% 24%,#000,transparent 68%);animation:ray-shift 12s ease-in-out infinite alternate}
+.fx-stars{position:absolute;inset:0 0 40%;background-image:radial-gradient(circle at 12% 13%,#fff 0 1px,transparent 2px),radial-gradient(circle at 83% 8%,#b5d7ff 0 1px,transparent 2px),radial-gradient(circle at 22% 29%,#fff 0 1px,transparent 2px),radial-gradient(circle at 92% 39%,#c4dfff 0 1px,transparent 2px),radial-gradient(circle at 48% 5%,#fff 0 1px,transparent 2px),radial-gradient(circle at 6% 46%,#c4dfff 0 1px,transparent 2px);animation:star-shimmer 4s ease-in-out infinite alternate}
+.fx-sparks{position:absolute;top:7%;left:-30%;width:22%;height:1px;background:linear-gradient(90deg,transparent,#e0eaff);filter:drop-shadow(0 0 3px #8fbfff);transform:rotate(-25deg);animation:shooting-star 11s linear infinite}
+.fx-mist{bottom:27%;height:38%;animation:mist-drift 9s ease-in-out infinite alternate}
+.assassin-figure{animation:figure-breath 5s ease-in-out infinite;filter:drop-shadow(2px 0 2px #a4baff44)}
+.landing-title strong{animation:live-title 3.8s ease-in-out infinite}
+.contract:after{animation:metal-sweep 4.5s ease-in-out infinite}.contract.training:after{animation-delay:-2s}
+.landing-bottom button{transition:filter .25s,transform .25s;animation:button-breathe 5s ease-in-out infinite}.landing-bottom button:nth-child(2){animation-delay:-2.5s}
+#app:has(#game:not([hidden])) .tile:not(.dead):not(.empty):before{animation:tile-atmosphere 5s ease-in-out infinite alternate}
+#app:has(#game:not([hidden])) .tile:nth-child(2n):before{animation-delay:-2.5s}
+#app:has(#game:not([hidden])) .tile .crown{animation:crown-shine 2.4s ease-in-out infinite}
+@keyframes cloud-pass{from{transform:translateX(-22%)}to{transform:translateX(65%)}}
+@keyframes ray-shift{to{transform:rotate(8deg) scale(1.07);opacity:.45}}
+@keyframes star-shimmer{from{opacity:.35}to{opacity:.9}}
+@keyframes shooting-star{0%,75%{opacity:0;transform:translate(0,0) rotate(-25deg)}77%{opacity:1}84%,100%{opacity:0;transform:translate(650%, -130px) rotate(-25deg)}}
+@keyframes live-title{50%{filter:drop-shadow(0 0 3px #ff8c99bb) drop-shadow(0 0 18px #f7385288) drop-shadow(0 3px 4px #000)}}
+@keyframes button-breathe{50%{box-shadow:inset 0 1px #c5d6f277,0 0 16px #9fbaff28}}
+@keyframes tile-atmosphere{to{opacity:.35;transform:translateX(3px)}}
+@keyframes crown-shine{50%{filter:drop-shadow(0 0 9px #ffd26bcc);transform:translateY(-2px)}}
