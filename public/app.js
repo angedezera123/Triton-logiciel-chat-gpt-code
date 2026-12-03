@@ -24,7 +24,7 @@ else if(['vote','tie','jury'].includes(s.phase)){const can=s.phase==='jury'?!me.
 else if(s.phase==='result')html=`<p>☠ <b>${esc(names(s.lastResult?.id))}</b> a été éliminé${s.lastResult?.random?' par tirage au sort':''}.</p>`;else html='<button id="results" class="primary">Voir les résultats</button> <button id="leave" class="secondary">Accueil</button>';
 if(lastActions===html)return;lastActions=html;$('actions').innerHTML=html;const bind=(id,fn)=>{if($(id))$(id).onclick=fn};bind('start',()=>command('start'));bind('crownmode',()=>{mode=mode==='crown'?'vote':'crown';selected=null;render()});bind('cancel',()=>{mode='vote';selected=null;render()});bind('protect',async()=>{if(await command('protect',{target:selected})){mode='vote';selected=null;render()}});bind('vote',()=>command('vote',{target:selected}));bind('abstain',()=>command('vote',{target:null}));bind('results',showResult);bind('leave',()=>command('leave'))}
 function renderPuzzle(){
- const p=state.puzzle, panel=$('puzzle');panel.hidden=!p;if(!p){lastPuzzle='';return}
+ const p=state.puzzle, panel=$('puzzle');panel.hidden=!p;if(!p){lastPuzzle='';$('game').classList.remove('night-chat-open');return}
  const key=JSON.stringify([p,state.me.attempts,state.me.letters]);if(key===lastPuzzle)return;lastPuzzle=key;
  const remaining=Math.max(0,5-state.me.attempts);
  const lives=Array.from({length:5},(_,i)=>'<span class="hangman-heart '+(i<remaining?'':'lost')+'" aria-hidden="true"></span>').join('');
@@ -32,6 +32,7 @@ function renderPuzzle(){
  const keyboard=['AZERTYUIOP','QSDFGHJKLM','WXCVBN'].map(row=>'<div class="keyrow">'+row.split('').map(c=>{const used=state.me.letters.includes(c),hit=used&&p.mask.includes(c);return '<button type="button" data-letter="'+c+'" aria-label="'+c+(used?(hit?', correcte':', incorrecte'):'')+'" '+(!p.allowed||used?'disabled':'')+' class="'+(used?(hit?'hit':'miss'):'')+'">'+c+'</button>'}).join('')+'</div>').join('');
  panel.innerHTML='<section class="night-challenge"><div class="hangman-tries"><h2>Essais</h2><div class="puzzle-lives" aria-label="'+remaining+' erreurs restantes">'+lives+'</div></div><div class="hangman-art">'+$('hangman-scene').innerHTML+'</div><div class="hangman-wordline"><div class="hangman-word" aria-label="Rôle à découvrir : '+esc(p.mask.replace(/_/g,'?'))+'">'+words+'</div><button type="button" class="hangman-settings" aria-label="Options">⚙</button></div><div class="hangman-bottom"><div class="keys" aria-label="Clavier AZERTY">'+keyboard+'</div>'+(!p.allowed?'<div class="hangman-result" role="status">Plus de tentatives. Attends la fin de la nuit.</div>':'')+'</div><button type="button" class="night-chat-toggle">Afficher le chat</button></section>';
  panel.querySelector('.hangman-settings').onclick=()=>$('settings-dialog').showModal();
+ panel.querySelector('.night-chat-toggle').textContent=$('game').classList.contains('night-chat-open')?'Masquer le chat':'Afficher le chat';
  panel.querySelector('.night-chat-toggle').onclick=()=>{const game=$('game'),show=game.classList.toggle('night-chat-open');panel.querySelector('.night-chat-toggle').textContent=show?'Masquer le chat':'Afficher le chat';if(show)$('chat').scrollIntoView({block:'nearest'})};
  panel.querySelectorAll('[data-letter]').forEach(b=>b.onclick=()=>command('letter',{value:b.dataset.letter}));
 }
